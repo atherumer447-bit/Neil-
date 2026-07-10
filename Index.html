@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Day Neil Almost Wasn't Late — a short story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F2;
+    --ink:#17140F;
+    --accent:#E8492A;
+    --accent-navy:#26344A;
+    --line:#D8D3C6;
+    --panel-bg:#F1EDE1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--paper); color:var(--ink); font-family:'Work Sans',sans-serif;
+    min-height:100vh; overflow-x:hidden;
+  }
+  .hand{font-family:'Permanent Marker',cursive;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  button:focus-visible, a:focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+
+  /* ---------- COVER SCREEN ---------- */
+  .screen{
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:32px; transition:opacity .5s ease, transform .5s ease;
+  }
+  #cover{ position:relative; overflow:hidden; }
+  .cover-inner{
+    max-width:520px; text-align:center; position:relative; z-index:2;
+  }
+  .cover-eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:.8rem; letter-spacing:.08em;
+    color:var(--accent-navy); margin-bottom:18px; display:block;
+  }
+  .cover-inner h1{
+    font-size:clamp(2rem, 5vw, 2.8rem); line-height:1.1; margin-bottom:16px;
+  }
+  .cover-inner p{color:#4a453c; font-size:1.05rem; margin-bottom:34px;}
+  .halftone-bg{
+    position:absolute; border-radius:50%; background-image:radial-gradient(var(--accent) 1.6px, transparent 1.6px);
+    background-size:10px 10px; opacity:.35;
+  }
+  .read-btn{
+    background:var(--ink); color:var(--paper); border:2px solid var(--ink);
+    font-family:'Permanent Marker',cursive; font-size:1.15rem; padding:14px 34px;
+    border-radius:0 18px 18px 18px; cursor:pointer; transition:background .15s ease, transform .15s ease;
+  }
+  .read-btn:hover{background:var(--accent); border-color:var(--accent); transform:translateY(-2px);}
+  .cover-meta{
+    margin-top:22px; font-size:.82rem; color:#8a8477; font-family:'JetBrains Mono',monospace;
+  }
+
+  /* ---------- STORY SCREEN ---------- */
+  #story{ display:none; opacity:0; }
+  #story.visible{ display:block; opacity:1; }
+  .story-header{
+    border-bottom:2px solid var(--ink); position:sticky; top:0; background:var(--paper); z-index:5;
+  }
+  .story-header-inner{
+    max-width:680px; margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .back-btn{
+    font-weight:600; font-size:.9rem; display:inline-flex; align-items:center; gap:6px; cursor:pointer;
+    background:none; border:none; color:var(--ink); font-family:'Work Sans',sans-serif;
+  }
+  .back-btn::before{content:"←";}
+  .progress-tag{
+    font-family:'JetBrains Mono',monospace; font-size:.75rem; border:1px solid var(--ink);
+    padding:3px 10px; border-radius:12px 12px 2px 12px;
+  }
+
+  article{max-width:680px; margin:0 auto; padding:48px 28px 80px;}
+  article h2.title{font-size:clamp(1.8rem, 4vw, 2.4rem); line-height:1.15; margin-bottom:8px;}
+  article .byline{font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#6b6558; margin-bottom:36px;}
+  article p{
+    font-family:'Lora',serif; font-size:1.12rem; line-height:1.75; color:#26241f; margin-bottom:22px;
+  }
+  article p:first-of-type::first-letter{
+    font-family:'Permanent Marker',cursive; font-size:3.2rem; float:left; line-height:.8;
+    margin:6px 8px 0 0; color:var(--accent);
+  }
+
+  figure{margin:36px 0; border:1.5px solid var(--ink); background:var(--panel-bg);}
+  figure svg{display:block; width:100%; height:auto;}
+  figcaption{
+    font-family:'JetBrains Mono',monospace; font-size:.78rem; padding:8px 14px;
+    border-top:1.5px solid var(--ink); color:#5c574c;
+  }
+
+  .story-end{
+    margin-top:40px; padding-top:28px; border-top:2px dashed var(--line);
+    text-align:center;
+  }
+  .story-end .hand{font-size:1.2rem; margin-bottom:14px; display:block;}
+  .again-btn{
+    font-family:'Work Sans',sans-serif; font-weight:600; font-size:.9rem;
+    background:none; border:1.5px solid var(--ink); padding:10px 22px; border-radius:2px;
+    cursor:pointer;
+  }
+  .again-btn:hover{background:var(--ink); color:var(--paper);}
+
+  /* ---------- CONTACT FORM ---------- */
+  .contact-box{
+    margin-top:52px; border:1.5px solid var(--ink); background:var(--panel-bg); padding:28px 26px;
+  }
+  .contact-box h3{font-size:1.25rem; margin-bottom:8px;}
+  .contact-box > p{
+    font-family:'Work Sans',sans-serif; font-size:.92rem; color:#5c574c; margin-bottom:20px;
+  }
+  .field-label{
+    display:block; font-size:.75rem; letter-spacing:.04em; color:var(--accent-navy);
+    margin-bottom:6px; text-transform:uppercase;
+  }
+  .field-input{
+    width:100%; font-family:'Work Sans',sans-serif; font-size:.95rem; background:var(--paper);
+    border:1.5px solid var(--ink); padding:12px 14px; color:var(--ink); margin-bottom:18px;
+  }
+  .field-textarea{ resize:vertical; min-height:64px; font-family:'JetBrains Mono',monospace; font-size:.85rem;}
+  .field-input::placeholder{color:#9a9382;}
+  .submit-btn{
+    font-family:'Permanent Marker',cursive; font-size:1rem; background:var(--ink); color:var(--paper);
+    border:2px solid var(--ink); padding:11px 28px; border-radius:0 14px 14px 14px; cursor:pointer;
+    transition:background .15s ease;
+  }
+  .submit-btn:hover{background:var(--accent); border-color:var(--accent);}
+  .contact-status{
+    margin-top:12px; font-family:'JetBrains Mono',monospace; font-size:.82rem; color:var(--accent-navy); min-height:1em;
+  }
+
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="screen" id="cover">
+  <div class="halftone-bg" style="width:180px;height:180px; top:-40px; right:-40px;"></div>
+  <div class="halftone-bg" style="width:120px;height:120px; bottom:-30px; left:-30px;"></div>
+  <div class="cover-inner">
+    <span class="cover-eyebrow mono">A REGULAR NEIL STORY</span>
+    <h1 class="hand">The Day Neil<br>Almost Wasn't Late</h1>
+    <p>A short illustrated story about one very ordinary Tuesday, and the small miracle of arriving on time.</p>
+    <button class="read-btn" id="readBtn">Read the story</button>
+    <div class="cover-meta">3 MIN READ &nbsp;·&nbsp; 3 ILLUSTRATIONS</div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-header">
+    <div class="story-header-inner">
+      <button class="back-btn" id="backBtn">Back to cover</button>
+      <span class="progress-tag mono">1 OF 1</span>
+    </div>
+  </div>
+
+  <article>
+    <h2 class="title">The Day Neil Almost Wasn't Late</h2>
+    <p class="byline">A REGULAR NEIL STORY · ILLUSTRATED</p>
+
+    <p>Neil's alarm went off at 6:00, which meant nothing, because Neil's alarm always went off at 6:00 and Neil never got up at 6:00. This was a fact so reliable that his body no longer bothered to feel guilty about it. The snooze button had worn smooth.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 320" fill="none" stroke="#17140F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="640" height="320" fill="#F1EDE1"/>
+        <rect x="60" y="210" width="220" height="70" rx="6"/>
+        <circle cx="120" cy="210" r="14" fill="#E8492A" stroke="none"/>
+        <circle cx="220" cy="120" r="46"/>
+        <circle cx="205" cy="112" r="4" fill="#17140F"/>
+        <path d="M195 138 q25 10 45 0"/>
+        <path d="M170 40 l16 -16 M270 40 l-16 -16" stroke="#26344A"/>
+        <text x="220" y="30" font-family="JetBrains Mono" font-size="16" fill="#26344A" text-anchor="middle">6:00</text>
+        <path d="M420 80 q40 -20 80 0" stroke="#E8492A" stroke-dasharray="4 6"/>
+        <text x="460" y="60" font-family="JetBrains Mono" font-size="13" fill="#E8492A" text-anchor="middle">zzz</text>
+      </svg>
+      <figcaption>The alarm went off. Neil, as a professional courtesy, ignored it.</figcaption>
+    </figure>
+
+    <p>What made this Tuesday different was the meeting. Not an ordinary meeting — a meeting with an agenda that had been sent in advance, which in Neil's experience meant someone important would be there, possibly holding a clipboard, possibly asking why the quarterly numbers looked the way they looked.</p>
+
+    <p>He woke at 7:41 with the specific, electric panic of a man who has done this exact math many times and always arrived at the same wrong answer. Socks were found. A tie was located, briefly worn, reconsidered, worn again. Toast was made and, in a decision he would later regret, buttered while walking.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 320" fill="none" stroke="#17140F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="640" height="320" fill="#F1EDE1"/>
+        <circle cx="300" cy="110" r="42"/>
+        <circle cx="288" cy="102" r="4" fill="#17140F"/>
+        <path d="M278 128 q22 -12 44 0" stroke="#E8492A"/>
+        <path d="M258 150 q42 -18 84 0 v80 h-84 z"/>
+        <path d="M240 210 l-40 30 M360 210 l40 30" stroke="#26344A"/>
+        <path d="M180 100 h-30 M470 100 h30" stroke-dasharray="3 6" opacity=".5"/>
+        <rect x="360" y="150" width="26" height="18" rx="2" fill="#F4EBD8" stroke="#26344A"/>
+        <path d="M373 150 v-8" stroke="#26344A"/>
+        <text x="300" y="300" font-family="JetBrains Mono" font-size="14" fill="#26344A" text-anchor="middle">toast, mid-transit</text>
+      </svg>
+      <figcaption>Buttering toast while walking is, technically, a skill.</figcaption>
+    </figure>
+
+    <p>He made the 8:07 train by nine seconds, which felt, in the moment, like a personal triumph on the scale of a moon landing. He sat down, caught his breath, and noticed — with the calm horror of a man discovering the plot twist a beat too late — that he was still holding one shoe.</p>
+
+    <p>He put it on at his desk, under the table, while nodding along to the agenda as though he had read it. Nobody noticed. The clipboard, as it turned out, was just a notepad. The quarterly numbers were fine. Neil made it, technically, on time — which for Neil was as good as early, and would be, as far as he was concerned, a story worth telling by lunch.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 320" fill="none" stroke="#17140F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="640" height="320" fill="#F1EDE1"/>
+        <rect x="200" y="130" width="240" height="90" rx="4"/>
+        <circle cx="280" cy="100" r="34"/>
+        <circle cx="270" cy="94" r="3.5" fill="#17140F"/>
+        <path d="M264 108 q16 8 30 0"/>
+        <circle cx="400" cy="100" r="30" opacity=".7"/>
+        <circle cx="392" cy="95" r="3" fill="#17140F" opacity=".7"/>
+        <path d="M456 100 q18 -8 18 6" stroke="#E8492A"/>
+        <text x="120" y="270" font-family="JetBrains Mono" font-size="13" fill="#E8492A" text-anchor="middle">one shoe, on.</text>
+        <path d="M100 250 l30 -20 h20" stroke="#E8492A"/>
+      </svg>
+      <figcaption>On time, mostly dressed, and no one the wiser.</figcaption>
+    </figure>
+
+    <div class="story-end">
+      <span class="hand">the end.</span>
+      <p style="font-family:'Work Sans',sans-serif; color:#6b6558; font-size:.9rem; margin-bottom:18px;">New Regular Neil stories every other week.</p>
+      <button class="again-btn" id="againBtn">Read again</button>
+    </div>
+
+    <div class="contact-box">
+      <h3 class="hand">stay in the loop</h3>
+      <p>Drop your email and your YouTube channel (if you've got one) and we'll keep you posted on new stories.</p>
+      <form id="contactForm" onsubmit="return false;">
+        <label class="field-label mono" for="emailField">Email</label>
+        <input type="email" id="emailField" class="field-input" placeholder="you@example.com" required>
+
+        <label class="field-label mono" for="youtubeField">YouTube channel or link</label>
+        <textarea id="youtubeField" class="field-input field-textarea" placeholder="e.g. youtube.com/@yourchannel"></textarea>
+
+        <button type="submit" class="submit-btn">Submit</button>
+        <p id="contactStatus" class="contact-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </article>
+</section>
+
+<script>
+  const cover = document.getElementById('cover');
+  const story = document.getElementById('story');
+  const readBtn = document.getElementById('readBtn');
+  const backBtn = document.getElementById('backBtn');
+  const againBtn = document.getElementById('againBtn');
+
+  function showStory(){
+    cover.style.opacity = '0';
+    cover.style.transform = 'translateY(-12px)';
+    setTimeout(()=>{
+      cover.style.display = 'none';
+      story.style.display = 'block';
+      requestAnimationFrame(()=> story.classList.add('visible'));
+      window.scrollTo({top:0, behavior:'instant'});
+    }, 350);
+  }
+  function showCover(){
+    story.classList.remove('visible');
+    setTimeout(()=>{
+      story.style.display = 'none';
+      cover.style.display = 'flex';
+      cover.style.opacity = '1';
+      cover.style.transform = 'translateY(0)';
+      window.scrollTo({top:0, behavior:'instant'});
+    }, 350);
+  }
+
+  readBtn.addEventListener('click', showStory);
+  backBtn.addEventListener('click', showCover);
+  againBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  const contactForm = document.getElementById('contactForm');
+  const contactStatus = document.getElementById('contactStatus');
+  contactForm.addEventListener('submit', ()=>{
+    const email = document.getElementById('emailField').value.trim();
+    if(!email){ contactStatus.textContent = 'Add an email so we know where to send updates.'; return; }
+    contactStatus.textContent = "Thanks — you're on the list.";
+    contactForm.reset();
+  });
+</script>
+
+</body>
+</html>
